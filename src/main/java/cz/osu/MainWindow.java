@@ -8,6 +8,7 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class MainWindow extends JPanel {
@@ -19,17 +20,17 @@ public class MainWindow extends JPanel {
 
     public MainWindow(){
 
+
         initialize();
 
-        vram = new V_RAM(10, 10);
 
-        vram.setPixel(2,2,255,0,0);
-        vram.setPixel(7,7,0,255,0);
-        vram.setPixel(2,7,0,0,255);
-        vram.setPixel(7,2,255,255,255);
+        vram = new V_RAM(300, 300);
 
+        vram.clear(255,0,0);
+        vram.drawBorder();
         imagePanel.setImage(vram.getImage());
     }
+
 
     static void main() {
 

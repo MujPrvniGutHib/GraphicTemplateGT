@@ -36,6 +36,25 @@ public class V_RAM {
         rawData[y][x] = 255 << 24 | ((red & 0xFF) << 16) | ((green & 0xFF) << 8) | (blue & 0xFF);
     }
 
+    public void clear(int red, int green, int blue){
+        for (int y = 0; y < height; y++){
+            for (int x = 0; x < width; x++){
+
+                setPixel(x, y, red , green, blue);
+            }
+        }
+
+    }
+    public void drawBorder(){
+        for (int y = 0; y < height; y++){
+            for (int x = 0; x < width; x++){
+                if(x == 0 || x == width - 1 || y == 0 || y == height - 1){
+                    setPixel(x, y, 0, 0, 255);
+                }
+            }
+        }
+    }
+
     public BufferedImage getImage(){
 
         int[] rgbArray = new int[width * height];
