@@ -97,6 +97,11 @@ public class MainWindow extends JPanel {
 
                 if(temp != null){
 
+                    //převod buffered image do VRAM
+
+                    vram = V_RAM.createFrom(temp);
+
+
                     imagePanel.setImage(temp);
 
                 }else {

@@ -55,6 +55,22 @@ public class V_RAM {
         }
     }
 
+
+    public static V_RAM createFrom(BufferedImage sampleImage) {
+
+        V_RAM export = new V_RAM(sampleImage.getWidth(), sampleImage.getHeight());
+
+        for (int row = 0; row < export.height; row++) {
+            for (int col = 0; col < export.width; col++) {
+                export.rawData[row][col] = sampleImage.getRGB(col, row);
+            }
+        }
+
+        return export;
+    }
+
+
+
     public BufferedImage getImage(){
 
         int[] rgbArray = new int[width * height];
