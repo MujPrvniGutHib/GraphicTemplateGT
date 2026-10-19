@@ -7,6 +7,7 @@ import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.logging.Filter;
 
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -100,6 +101,11 @@ public class MainWindow extends JPanel {
                     //převod buffered image do VRAM
 
                     vram = V_RAM.createFrom(temp);
+
+                    Filters.saturate(vram, 0.7f);
+
+
+
 
 
                     imagePanel.setImage(temp);
