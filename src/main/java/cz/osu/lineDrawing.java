@@ -4,7 +4,7 @@ import java.awt.*;
 
 public class lineDrawing {
 
-    public static void draw(Point start, Point end, Color color, V_RAM vram){
+    public static void drawLine(Point start, Point end, Color color, V_RAM vram){
 
         //implementace DDA s větvícím stromem
 
@@ -15,8 +15,6 @@ public class lineDrawing {
 
 
         int dX = end.x - start.x;
-        int dY = end.y - start.y;
-
 
         for (int i = 0; i <= dX; i++){
             //kde jeo normovaná box v x souřadnici

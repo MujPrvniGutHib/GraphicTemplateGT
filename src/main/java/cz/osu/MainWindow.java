@@ -22,16 +22,13 @@ public class MainWindow extends JPanel {
 
         initialize();
         vram = new V_RAM(100, 100);
-        Point2D p0 = new Point2D(10, 10);
-        Point2D p1 = new Point2D(90, 10);
-        Point2D p2 = new Point2D(10, 90);
-        Point2D p3 = new Point2D(90, 90);
-        BezierCurve bc = new BezierCurve(p0, p1, p2, p3);
-        for (int i = 0; i <= 100; i++) {
-            double t = (double) i / 99;
-            Point2D point = bc.getPoint(t);
-            vram.setPixel(Color.RED.getRGB(), (int) point.X, (int) point.Y);
-        }
+        Shape s = new Shape();
+                s.points.add(new Point2D(10, 10));
+                s.points.add(new Point2D(90, 10));
+                s.points.add(new Point2D(90, 90));
+                s.points.add(new Point2D(10, 90));
+        s.draw(vram, Color.RED);
+
 
         imagePanel.setImage(vram.getImage());
     }
