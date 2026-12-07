@@ -71,7 +71,11 @@ public class V_RAM {
 
     public void setPixel(int x, int y, Color color){
 
-        setPixel(x, y, color.getRed(), color.getGreen(), color.getBlue());
+        if(x < 0) return;
+        if(x >= width) return;
+        if(y < 0) return;
+        if(y >= height) return;
+         rawData [y][x] = color.getRGB();
     }
 
     public void fill(int xMin, int xMax, int yMin, int yMax, int red, int green, int blue){
