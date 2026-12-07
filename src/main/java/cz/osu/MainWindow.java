@@ -29,6 +29,9 @@ public class MainWindow extends JPanel {
                 s.points.add(new Point2D(10, 90));
         s.draw(vram, Color.RED);
 
+        s.translate(20, 20);
+        s.scale(0.5, 0.5);
+
 
         imagePanel.setImage(vram.getImage());
     }
